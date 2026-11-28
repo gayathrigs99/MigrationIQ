@@ -24,20 +24,12 @@ class Severity(StrEnum):
 
 class MigrationStatus(StrEnum):
     COMPLETED = "completed"
-    COMPLETED_WITH_ISSUES = "completed_with_issues"
-
-
-# --- API request -----------------------------------------------------------
-
+    COMPLETED_WITH_ISSUES = "completed with issues"
 
 class MigrationRequest(BaseModel):
-    sql: str = Field(min_length=1, max_length=200_000)
+    sql: str = Field(min_length=1, max_length=50_000)
     source_dialect: Literal["oracle"] = "oracle"
     target_dialect: Literal["postgres"] = "postgres"
-
-
-# --- Analysis --------------------------------------------------------------
-
 
 class DetectedConstruct(BaseModel):
     name: str
@@ -45,7 +37,7 @@ class DetectedConstruct(BaseModel):
     description: str
     occurrences: int
     postgres_incompatible: bool
-    needs_manual_review: bool
+    needs_manual_review: bool=True
 
 
 class AnalysisResult(BaseModel):
@@ -80,9 +72,6 @@ class ConversionResult(BaseModel):
     suggested_tests: list[str]
 
 
-# --- Validation ------------------------------------------------------------
-
-
 class ValidationIssue(BaseModel):
     severity: Severity
     check: str
@@ -103,9 +92,6 @@ class ValidationReport(BaseModel):
         return not self.errors
 
 
-# --- Final report ----------------------------------------------------------
-
-
 class MigrationResult(BaseModel):
     status: MigrationStatus
     original_sql: str
@@ -118,3 +104,5 @@ class MigrationResult(BaseModel):
     warnings: list[str]
     suggested_tests: list[str]
     attempts: int
+
+

@@ -1,8 +1,8 @@
 import pytest
 
-from schemas.migration import Severity
-from services.sql_analyzer import SqlAnalyzer
-from services.validation_service import ValidationService
+from app.schemas.migration import Severity
+from app.services.sql_analyzer import SqlAnalyzer
+from app.services.validation_service import ValidationService
 
 VALID_FUNCTION = """
 CREATE OR REPLACE FUNCTION get_bonus(p_salary numeric) RETURNS numeric

@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from schemas.migration import KnowledgeCategory
-from services.chunking import chunk_document, load_knowledge_chunks
+from app.schemas.migration import KnowledgeCategory
+from app.services.chunking import chunk_document, load_knowledge_chunks
 
 KNOWLEDGE_BASE = Path(__file__).resolve().parent.parent / "knowledge_base"
 MAX_CHUNK_CHARS = 2500  # keeps the key content inside the embedding model's window

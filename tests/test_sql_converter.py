@@ -1,5 +1,5 @@
-from schemas.migration import Severity, ValidationIssue
-from services.sql_converter import (
+from app.schemas.migration import Severity, ValidationIssue
+from app.services.sql_converter import (
     ConversionRequest,
     CorrectionContext,
     build_conversion_prompt,

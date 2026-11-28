@@ -32,7 +32,9 @@ def load_knowledge_chunks(directory: Path) -> list[KnowledgeChunk]:
     return chunks
 
 
-def chunk_document(text: str, source: str, category: KnowledgeCategory) -> list[KnowledgeChunk]:
+def chunk_document(
+    text: str, source: str, category: KnowledgeCategory
+) -> list[KnowledgeChunk]:
     title = _extract_title(text, fallback=source)
     return [
         KnowledgeChunk(
@@ -48,7 +50,7 @@ def chunk_document(text: str, source: str, category: KnowledgeCategory) -> list[
 
 def _extract_title(text: str, fallback: str) -> str:
     match = _DOCUMENT_TITLE.search(text)
-    return match.group(1).strip() if match else fallback
+    return match.group(1) if match else fallback
 
 
 def _split_sections(text: str) -> list[tuple[str, str]]:

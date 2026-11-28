@@ -1,11 +1,11 @@
 import pytest
 
-from agent.graph import build_migration_graph, run_migration
-from agent.nodes import MigrationNodes
-from agent.tools import MigrationToolkit
-from schemas.migration import ConversionResult, MigrationStatus
-from services.sql_analyzer import SqlAnalyzer
-from services.validation_service import ValidationService
+from app.agent.graph import build_migration_graph, run_migration
+from app.agent.nodes import MigrationNodes
+from app.agent.tools import MigrationToolkit
+from app.schemas.migration import ConversionResult, MigrationStatus
+from app.services.sql_analyzer import SqlAnalyzer
+from app.services.validation_service import ValidationService
 
 ORACLE_SQL = "SELECT NVL(salary, 0) FROM employees"
 STILL_ORACLE = "SELECT NVL(salary, 0) FROM employees"

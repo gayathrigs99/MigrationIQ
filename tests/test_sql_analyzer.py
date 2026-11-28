@@ -1,7 +1,7 @@
 import pytest
 
-from schemas.migration import KnowledgeCategory
-from services.sql_analyzer import SqlAnalyzer
+from app.schemas.migration import KnowledgeCategory
+from app.services.sql_analyzer import SqlAnalyzer
 
 
 @pytest.fixture
