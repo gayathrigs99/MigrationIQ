@@ -2,8 +2,9 @@ An AI-assisted Oracle-to-PostgreSQL migration workflow with retrieval-grounded c
 
 MigrationIQ converts Oracle SQL and PL/SQL (procedures, functions, triggers, queries, DDL) to PostgreSQL. It does not rely on a single LLM prompt. A LangGraph workflow analyzes the input, retrieves relevant migration knowledge, asks Gemini for a conversion, validates the result with deterministic checks, and retries with the validation feedback when the output is not acceptable. The final report lists what changed, why, which sources were used, and what a human still needs to review.
 
-WORKING
+## Workflow
 
+```text
 Oracle SQL / PL/SQL
         |
         v
@@ -22,3 +23,5 @@ Oracle SQL / PL/SQL
         |      +-----------------> back to [ convert ] with the validation errors
         v
    [ report ]     converted SQL, transformations, references, warnings, tests
+```
+
