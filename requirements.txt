@@ -9,3 +9,5 @@ sentence-transformers>=3.0
 sqlglot>=25.0
 python-multipart>=0.0.9
 pytest>=8.0
+streamlit>=1.40
+
